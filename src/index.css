@@ -1,0 +1,282 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 270 100% 7%;
+    --foreground: 280 15% 95%;
+
+    --card: 270 50% 10%;
+    --card-foreground: 280 15% 95%;
+
+    --popover: 270 50% 8%;
+    --popover-foreground: 280 15% 95%;
+
+    --primary: 280 100% 70%;
+    --primary-foreground: 270 100% 15%;
+
+    --secondary: 270 30% 20%;
+    --secondary-foreground: 280 15% 85%;
+
+    --muted: 270 30% 15%;
+    --muted-foreground: 280 10% 60%;
+
+    --accent: 285 100% 65%;
+    --accent-foreground: 270 100% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 270 30% 20%;
+    --input: 270 30% 15%;
+    --ring: 280 100% 70%;
+
+    --radius: 1rem;
+
+    /* Purple gradient system */
+    --gradient-primary: linear-gradient(135deg, hsl(280 100% 70%), hsl(300 80% 60%));
+    --gradient-secondary: linear-gradient(135deg, hsl(260 80% 50%), hsl(280 90% 65%));
+    --gradient-accent: linear-gradient(135deg, hsl(290 100% 75%), hsl(320 100% 70%));
+    --gradient-dark: linear-gradient(135deg, hsl(270 50% 8%), hsl(280 60% 12%));
+    
+    /* Glowing effects */
+    --glow-primary: 0 0 20px hsl(280 100% 70% / 0.3);
+    --glow-accent: 0 0 30px hsl(300 80% 60% / 0.4);
+    --glow-soft: 0 0 40px hsl(280 100% 70% / 0.1);
+
+    /* Animation variables */
+    --animation-float: float 6s ease-in-out infinite;
+    --animation-pulse: pulse-glow 3s ease-in-out infinite;
+    --animation-drift: drift 12s ease-in-out infinite;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  /* Gradient backgrounds */
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .bg-gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+  
+  .bg-gradient-accent {
+    background: var(--gradient-accent);
+  }
+  
+  .bg-gradient-dark {
+    background: var(--gradient-dark);
+  }
+
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+  
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+  
+  .glow-soft {
+    box-shadow: var(--glow-soft);
+  }
+
+  /* Glass effect */
+  .glass {
+    backdrop-filter: blur(10px);
+    border: 1px solid hsl(280 30% 25% / 0.3);
+    background: hsl(270 50% 10% / 0.8);
+  }
+
+  /* Floating spheres */
+  .floating-sphere {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(1px);
+    opacity: 0.6;
+    animation: float 8s ease-in-out infinite;
+  }
+  
+  .floating-sphere:nth-child(1) {
+    animation-delay: 0s;
+    animation-duration: 6s;
+  }
+  
+  .floating-sphere:nth-child(2) {
+    animation-delay: -2s;
+    animation-duration: 8s;
+  }
+  
+  .floating-sphere:nth-child(3) {
+    animation-delay: -4s;
+    animation-duration: 7s;
+  }
+
+  .animate-sway {
+    animation: sway 3s ease-in-out infinite;
+  }
+
+  .animate-float-music {
+    animation: float-music 4s ease-in-out infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin 8s linear infinite;
+  }
+
+  .animate-pulse-breath {
+    animation: pulse-breath 4s ease-in-out infinite;
+  }
+
+  .animate-float-x {
+    animation: float-x 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-ring {
+    animation: pulse-ring 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-float-gentle {
+    animation: float-gentle 8s ease-in-out infinite;
+  }
+}
+
+/* Keyframe animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-20px) translateX(10px) rotate(90deg);
+  }
+  50% {
+    transform: translateY(-10px) translateX(-10px) rotate(180deg);
+  }
+  75% {
+    transform: translateY(-30px) translateX(5px) rotate(270deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(280 100% 70% / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(280 100% 70% / 0.6);
+  }
+}
+
+@keyframes drift {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  33% {
+    transform: translate(30px, -30px);
+  }
+  66% {
+    transform: translate(-20px, 20px);
+  }
+}
+
+@keyframes sway {
+  0%, 100% { 
+    transform: translateX(0) rotate(0deg);
+  }
+  25% { 
+    transform: translateX(-2px) rotate(-1deg);
+  }
+  75% { 
+    transform: translateX(2px) rotate(1deg);
+  }
+}
+
+@keyframes float-music {
+  0% { 
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  50% { 
+    transform: translateY(-20px) scale(1.1);
+    opacity: 1;
+  }
+  100% { 
+    transform: translateY(-40px) scale(0.9);
+    opacity: 0;
+}
+
+@keyframes pulse-breath {
+  0%, 100% { 
+    transform: scale(1) rotate(45deg);
+    opacity: 0.6;
+  }
+  50% { 
+    transform: scale(1.1) rotate(45deg);
+    opacity: 0.8;
+  }
+}
+
+@keyframes float-x {
+  0%, 100% { 
+    transform: translateX(0) translateY(0);
+  }
+  25% { 
+    transform: translateX(10px) translateY(-5px);
+  }
+  50% { 
+    transform: translateX(0) translateY(-10px);
+  }
+  75% { 
+    transform: translateX(-10px) translateY(-5px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% { 
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  50% { 
+    transform: scale(1.2);
+    opacity: 0.3;
+  }
+  100% { 
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% { 
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0.8;
+  }
+  25% { 
+    transform: translateY(-8px) translateX(4px) scale(1.05);
+    opacity: 1;
+  }
+  50% { 
+    transform: translateY(-15px) translateX(0) scale(1.1);
+    opacity: 0.9;
+  }
+  75% { 
+    transform: translateY(-8px) translateX(-4px) scale(1.05);
+    opacity: 1;
+  }
+}
+}
